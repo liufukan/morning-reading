@@ -57,14 +57,12 @@
 
   const pauseHint = document.getElementById("pauseHint");
   const timer = mrCreateTimer(sessionKey, {
+    idleMs: 0,
     onTick: (ms) => { timerEl.textContent = fmtClock(ms); },
     onPause: (c) => {
       if (!pauseHint) return;
       if (c === "hidden") {
         pauseHint.textContent = "已暂停：离开页面或切换窗口，回来自动继续。";
-        pauseHint.classList.remove("hidden");
-      } else if (c === "idle") {
-        pauseHint.textContent = "已暂停：长时间无操作，滚动或点击继续。";
         pauseHint.classList.remove("hidden");
       } else {
         pauseHint.classList.add("hidden");

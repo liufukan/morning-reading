@@ -2,7 +2,7 @@
 
 // 真实开始时间固定不变；有效时长 = 累计运行毫秒，暂停期间不累加。
 function mrCreateTimer(sessionKey, opts) {
-  const idleMs = opts.idleMs || 60000;
+  const idleMs = opts.idleMs ?? 60000;
   const raw = localStorage.getItem(sessionKey);
   let parsed = null;
   try { parsed = JSON.parse(raw); } catch {}
@@ -37,7 +37,7 @@ function mrCreateTimer(sessionKey, opts) {
   }
   function tick() {
     opts.onTick(elapsed());
-    if (running && Date.now() - lastActivity > idleMs) doPause("idle");
+    if (running && idleMs > 0 && Date.now() - lastActivity > idleMs) doPause("idle");
   }
   function startTicking() {
     tick();
